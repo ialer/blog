@@ -1,0 +1,13 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-copy">© {{ now.Year }} {{ .Site.Params.author }}</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-built">Built with <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> + <a href="https://pages.cloudflare.com" target="_blank" rel="noopener">Cloudflare Pages</a></span>
+      {{ with .Site.Params.github }}
+        <span class="footer-sep">·</span>
+        <a href="{{ . }}" target="_blank" rel="noopener">GitHub ↗</a>
+      {{ end }}
+    </div>
+  </div>
+</footer>

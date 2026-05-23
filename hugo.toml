@@ -1,0 +1,91 @@
+baseURL = "https://non.snbar.top/"
+languageCode = "zh-cn"
+defaultContentLanguage = "zh-cn"
+title = "SNBAR"
+theme = "techlog"
+
+enableRobotsTXT = true
+enableGitInfo = true
+
+[params]
+  description_zh = "开源项目 · 技术笔记 · 工程实践"
+  description_en = "Open Source · Tech Notes · Engineering"
+  author = "SNBAR"
+  github = "https://github.com/snbar"
+  ko-fi = "snbar"                     # Ko-fi 用户名，留空则隐藏
+  # wechat_pay = "/images/wechat-pay.png"  # 取消注释并填入路径启用
+  # alipay = "/images/alipay.png"          # 同上
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+[markup]
+  [markup.highlight]
+    style = "dracula"
+    lineNos = true
+    guessSyntax = true
+    anchorLineNos = true
+  [markup.goldmark.renderer]
+    unsafe = true                      # 允许 HTML（用于捐助页图片等）
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+
+[languages]
+  [languages.zh-cn]
+    title = "SNBAR"
+    languageName = "中文"
+    weight = 1
+    [languages.zh-cn.params]
+      readMore = "阅读全文"
+      latestPosts = "最新文章"
+      openSourceProjects = "开源项目"
+      viewAll = "查看全部 →"
+      donateTitle = "支持我的开源工作"
+      donateDesc = "每一份支持都是对开源的认可"
+    [[languages.zh-cn.menu.main]]
+      name = "首页"
+      url = "/"
+      weight = 1
+    [[languages.zh-cn.menu.main]]
+      name = "文章"
+      url = "/posts/"
+      weight = 2
+    [[languages.zh-cn.menu.main]]
+      name = "项目"
+      url = "/projects/"
+      weight = 3
+    [[languages.zh-cn.menu.main]]
+      name = "捐助"
+      url = "/donate/"
+      weight = 4
+
+  [languages.en]
+    title = "SNBAR"
+    languageName = "EN"
+    weight = 2
+    [languages.en.params]
+      readMore = "Read more"
+      latestPosts = "Latest Posts"
+      openSourceProjects = "Open Source Projects"
+      viewAll = "View all →"
+      donateTitle = "Support My Work"
+      donateDesc = "Every contribution is a vote of confidence in open source"
+    [[languages.en.menu.main]]
+      name = "Home"
+      url = "/"
+      weight = 1
+    [[languages.en.menu.main]]
+      name = "Posts"
+      url = "/posts/"
+      weight = 2
+    [[languages.en.menu.main]]
+      name = "Projects"
+      url = "/projects/"
+      weight = 3
+    [[languages.en.menu.main]]
+      name = "Donate"
+      url = "/donate/"
+      weight = 4

@@ -1,0 +1,66 @@
+{{ define "main" }}
+<div class="donate-page">
+  <h1 class="page-title">
+    {{ if eq .Site.Language.Lang "zh-cn" }}{{ .Site.Params.donateTitle }}{{ else }}Support My Work{{ end }}
+  </h1>
+  <p class="donate-desc">
+    {{ if eq .Site.Language.Lang "zh-cn" }}{{ .Site.Params.donateDesc }}{{ else }}Every contribution is a vote of confidence in open source. Thank you.{{ end }}
+  </p>
+
+  {{ .Content }}
+
+  <div class="donate-grid">
+    {{ with .Site.Params.github }}
+    <div class="donate-card">
+      <div class="donate-icon">💜</div>
+      <h3>GitHub Sponsors</h3>
+      <p>
+        {{ if eq $.Site.Language.Lang "zh-cn" }}通过 GitHub 直接支持，最适合开源贡献者{{ else }}Direct support via GitHub, best for open source contributors{{ end }}
+      </p>
+      <a href="https://github.com/sponsors/{{ $.Site.Params.github | replaceRE "https://github.com/" "" }}" class="btn btn-primary" target="_blank" rel="noopener">
+        {{ if eq $.Site.Language.Lang "zh-cn" }}前往 Sponsors{{ else }}Go to Sponsors{{ end }} ↗
+      </a>
+    </div>
+    {{ end }}
+
+    {{ with .Site.Params.ko_fi }}
+    <div class="donate-card">
+      <div class="donate-icon">☕</div>
+      <h3>Ko-fi</h3>
+      <p>
+        {{ if eq $.Site.Language.Lang "zh-cn" }}一杯咖啡的力量，支持小额打赏{{ else }}Buy me a coffee — small one-time support{{ end }}
+      </p>
+      <a href="https://ko-fi.com/{{ . }}" class="btn btn-primary" target="_blank" rel="noopener">
+        {{ if eq $.Site.Language.Lang "zh-cn" }}前往 Ko-fi{{ else }}Go to Ko-fi{{ end }} ↗
+      </a>
+    </div>
+    {{ end }}
+
+    {{ with .Site.Params.wechat_pay }}
+    <div class="donate-card">
+      <div class="donate-icon">💚</div>
+      <h3>
+        {{ if eq $.Site.Language.Lang "zh-cn" }}微信支付{{ else }}WeChat Pay{{ end }}
+      </h3>
+      <p>
+        {{ if eq $.Site.Language.Lang "zh-cn" }}扫码打赏，金额随意{{ else }}Scan QR code to donate{{ end }}
+      </p>
+      <img src="{{ . | relURL }}" alt="WeChat Pay" class="donate-qr">
+    </div>
+    {{ end }}
+
+    {{ with .Site.Params.alipay }}
+    <div class="donate-card">
+      <div class="donate-icon">💙</div>
+      <h3>
+        {{ if eq $.Site.Language.Lang "zh-cn" }}支付宝{{ else }}Alipay{{ end }}
+      </h3>
+      <p>
+        {{ if eq $.Site.Language.Lang "zh-cn" }}扫码打赏，金额随意{{ else }}Scan QR code to donate{{ end }}
+      </p>
+      <img src="{{ . | relURL }}" alt="Alipay" class="donate-qr">
+    </div>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

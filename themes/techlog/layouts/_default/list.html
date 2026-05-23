@@ -1,0 +1,24 @@
+{{ define "main" }}
+<div class="list-page">
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{ .Content }}
+  <div class="post-list">
+    {{ range .Pages }}
+    <article class="post-item">
+      <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">
+        {{ .Date.Format "2006-01-02" }}
+      </time>
+      <div class="post-item-body">
+        <h2><a href="{{ .Permalink }}">{{ .Title }}</a></h2>
+        <p class="post-summary">{{ .Summary | truncate 200 }}</p>
+        {{ with .Params.tags }}
+        <div class="post-tags">
+          {{ range . }}<span class="tag">#{{ . }}</span>{{ end }}
+        </div>
+        {{ end }}
+      </div>
+    </article>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

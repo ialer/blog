@@ -1,0 +1,9 @@
+{{ if .IsTranslated }}
+<div class="lang-switch">
+  {{ range .Translations }}
+    <a href="{{ .Permalink }}" class="lang-btn" title="{{ .Language.LanguageName }}">
+      {{ .Language.LanguageName }}
+    </a>
+  {{ end }}
+</div>
+{{ end }}

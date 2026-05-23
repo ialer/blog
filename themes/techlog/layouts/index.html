@@ -1,0 +1,95 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-greeting">
+      {{ if eq .Site.Language.Lang "zh-cn" }}你好，我是{{ else }}Hi, I'm{{ end }}
+    </p>
+    <h1 class="hero-name">{{ .Site.Params.author }}</h1>
+    <p class="hero-desc">
+      {{ if eq .Site.Language.Lang "zh-cn" }}
+        {{ .Site.Params.description_zh }}
+      {{ else }}
+        {{ .Site.Params.description_en }}
+      {{ end }}
+    </p>
+    <div class="hero-cta">
+      <a href="{{ "posts/" | relURL }}" class="btn btn-primary">
+        {{ if eq .Site.Language.Lang "zh-cn" }}阅读文章{{ else }}Read Posts{{ end }}
+      </a>
+      <a href="{{ "projects/" | relURL }}" class="btn btn-outline">
+        {{ if eq .Site.Language.Lang "zh-cn" }}开源项目{{ else }}Projects{{ end }}
+      </a>
+    </div>
+  </div>
+  <div class="hero-ascii">
+<pre class="ascii-art">
+  ┌─────────────────────┐
+  │  $ whoami            │
+  │  > developer         │
+  │                      │
+  │  $ cat skills.txt    │
+  │  > open_source       │
+  │  > engineering       │
+  │  > building_things   │
+  │                      │
+  │  $ echo "welcome"    │
+  │  > welcome           │
+  └─────────────────────┘
+</pre>
+  </div>
+</section>
+
+<section class="home-section">
+  <div class="section-header">
+    <h2 class="section-title">
+      <span class="section-icon">></span>
+      {{ .Site.Params.latestPosts }}
+    </h2>
+    <a href="{{ "posts/" | relURL }}" class="section-link">{{ .Site.Params.viewAll }}</a>
+  </div>
+  <div class="post-grid">
+    {{ $posts := where .Site.RegularPages "Section" "posts" }}
+    {{ range first 3 $posts }}
+    <article class="post-card">
+      <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">
+        {{ .Date.Format "2006-01-02" }}
+      </time>
+      <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+      <p class="post-summary">{{ .Summary | truncate 120 }}</p>
+      {{ with .Params.tags }}
+      <div class="post-tags">
+        {{ range first 3 . }}<span class="tag">#{{ . }}</span>{{ end }}
+      </div>
+      {{ end }}
+    </article>
+    {{ end }}
+  </div>
+</section>
+
+<section class="home-section">
+  <div class="section-header">
+    <h2 class="section-title">
+      <span class="section-icon">></span>
+      {{ .Site.Params.openSourceProjects }}
+    </h2>
+    <a href="{{ "projects/" | relURL }}" class="section-link">{{ .Site.Params.viewAll }}</a>
+  </div>
+  <div class="project-grid">
+    {{ $projects := where .Site.RegularPages "Section" "projects" }}
+    {{ range first 4 $projects }}
+    <div class="project-card">
+      <div class="project-header">
+        <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+        {{ with .Params.github }}<a href="{{ . }}" class="gh-link" target="_blank" rel="noopener">↗</a>{{ end }}
+      </div>
+      <p>{{ .Description }}</p>
+      {{ with .Params.tech }}
+      <div class="tech-stack">
+        {{ range . }}<span class="tech-badge">{{ . }}</span>{{ end }}
+      </div>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

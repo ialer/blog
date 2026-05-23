@@ -1,0 +1,25 @@
+{{ define "main" }}
+<div class="list-page">
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{ .Content }}
+  <div class="project-grid project-grid-full">
+    {{ range .Pages }}
+    <div class="project-card">
+      <div class="project-header">
+        <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+        <div class="project-links">
+          {{ with .Params.github }}<a href="{{ . }}" class="gh-link" target="_blank" rel="noopener" title="GitHub">GitHub ↗</a>{{ end }}
+          {{ with .Params.demo }}<a href="{{ . }}" class="gh-link" target="_blank" rel="noopener" title="Demo">Demo ↗</a>{{ end }}
+        </div>
+      </div>
+      <p>{{ .Description }}</p>
+      {{ with .Params.tech }}
+      <div class="tech-stack">
+        {{ range . }}<span class="tech-badge">{{ . }}</span>{{ end }}
+      </div>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
